@@ -55,7 +55,7 @@ header nav a:hover{color:var(--ink)}
 .hero-date{text-align:right;padding-bottom:52px}
 .hero-date .mono{display:block;color:var(--ink);margin-bottom:6px}
 .hero-date .big{font-family:var(--serif);font-size:clamp(34px,4.6vw,62px);line-height:1;color:var(--faint);letter-spacing:-.01em}
-.stage{position:relative;margin-top:-34px;background:var(--wall-hi);border:1px solid var(--ink);height:clamp(420px,58vw,640px);display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,600px) minmax(290px,1fr);grid-template-rows:100%;align-items:center;overflow:hidden}
+.stage{position:relative;margin-top:40px;background:var(--wall-hi);border:1px solid var(--ink);height:clamp(400px,46vw,600px);display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,600px) minmax(290px,1fr);grid-template-rows:100%;align-items:center;overflow:hidden}
 /* The label has its own column, so it can never sit on the object. */
 .stage .obj{position:relative;grid-column:2;justify-self:center;width:100%;max-height:92%;aspect-ratio:780/824;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 4%,#000 96%,transparent);-webkit-mask-composite:source-in;
@@ -67,6 +67,12 @@ header nav a:hover{color:var(--ink)}
 .stage .card dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding-top:2px}
 .stage .card dd{margin:0}
 .stage .card i{font-family:var(--serif);font-size:17px}
+/* Caption under the object, as on a gallery wall */
+.caption{text-align:center;max-width:780px;margin:0 auto;padding:44px 0 0}
+.caption h1{font-family:var(--serif);font-weight:400;font-size:clamp(52px,7.4vw,104px);line-height:.92;letter-spacing:-.02em;margin:0}
+.caption .yr{font-family:var(--mono);font-size:13px;letter-spacing:.14em;color:var(--muted);margin:16px 0 0}
+.caption .sub{font-family:var(--serif);font-size:clamp(24px,2.5vw,32px);line-height:1.18;margin:22px auto 0;max-width:26ch;text-wrap:balance}
+.caption .more{margin-top:22px}
 .lede{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:56px;padding:40px 0 0;align-items:start}
 .lede p.sub{font-family:var(--serif);font-size:clamp(28px,3.3vw,40px);line-height:1.12;margin:0}
 .lede .r p{margin:0 0 12px}
@@ -107,6 +113,22 @@ section{padding:120px 0 0}
 .filmcap{max-width:640px;margin:18px 0 0}
 
 /* The record: entries set like a calendar, with the year as the date */
+/* Real events: one screen per event; hover (or tap) flips it to what happened */
+.events{display:flex;flex-wrap:wrap;justify-content:center;gap:56px clamp(28px,4vw,56px);margin-top:48px;list-style:none;padding:0}
+.ev{width:clamp(240px,calc((100% - 2 * clamp(28px,4vw,56px)) / 3 - 1px),330px);text-align:center}
+.flip{display:block;width:100%;aspect-ratio:1;padding:0;border:0;background:none;cursor:pointer;perspective:1400px;-webkit-tap-highlight-color:transparent}
+.flip:focus-visible{outline:2px solid var(--ink);outline-offset:6px;border-radius:50%}
+.flip .inner{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.flip .face{position:absolute;inset:0;width:auto;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.flip .back{transform:rotateY(180deg)}
+.flip[aria-pressed="true"] .inner{transform:rotateY(180deg)}
+@media (hover:hover){.ev:hover .flip .inner{transform:rotateY(180deg)}}
+.ev .hint{display:block;margin-top:16px}
+.ev .hint .t{display:none}
+@media (hover:none){.ev .hint .h{display:none}.ev .hint .t{display:inline}}
+.ev .y{font-family:var(--serif);font-size:56px;line-height:.9;letter-spacing:-.02em;margin:18px 0 0}
+.ev .meta{justify-content:center;margin:10px 0 6px}
+.ev h3{font-family:var(--sans);font-weight:400;font-size:18px;line-height:1.3;margin:0;letter-spacing:-.005em}
 .entry{border-bottom:1px solid var(--ink);padding:48px 0 52px;text-align:center}
 .entry .yr{font-family:var(--serif);font-size:clamp(84px,12vw,150px);line-height:.82;letter-spacing:-.03em;margin:0}
 .entry .meta{margin:14px 0 4px;justify-content:center}
@@ -190,9 +212,8 @@ footer .r{text-align:right}
 
 @media (max-width:860px){
   header nav{display:none}
-  .hero-head{grid-template-columns:1fr;padding-top:40px}
-  .hero-date{text-align:left;padding:0}
-  .stage{margin-top:22px}
+  .stage{margin-top:20px}
+  .caption{padding-top:30px}
   .stage .arrow{display:none}
   .stage{height:auto;display:flex;flex-direction:column;align-items:center;padding:24px 0 0}
   .stage .obj{width:82%;max-height:none}
@@ -202,11 +223,14 @@ footer .r{text-align:right}
   .feature .band{padding:14px 20px}
   .bp{grid-template-columns:1fr;gap:22px} .bp-now{min-height:0}
   .cols{grid-template-columns:1fr 1fr}
+  .events{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:22px;margin:36px calc(-1 * var(--pad)) 0;padding:6px var(--pad) 10px;scroll-padding-inline:var(--pad);scrollbar-width:none}
+  .events::-webkit-scrollbar{display:none}
+  .ev{flex:0 0 78vw;max-width:340px;scroll-snap-align:start}
   section{padding-top:84px}
   footer .wrap{grid-template-columns:1fr}
   footer .r{text-align:left}
 }
-@media (prefers-reduced-motion:reduce){ .marquee .track{animation:none} html{scroll-behavior:auto} }
+@media (prefers-reduced-motion:reduce){ .flip .inner{transition:none} .marquee .track{animation:none} html{scroll-behavior:auto} }
 </style>
 </head>
 <body>
@@ -223,13 +247,6 @@ footer .r{text-align:right}
 <main id="top">
 <div class="wrap">
 
-  <div class="hero-head">
-    <h1>Billionaire<em>Pet</em></h1>
-    <div class="hero-date">
-      <span class="big">2026</span>
-    </div>
-  </div>
-
   <div class="stage">
     <div class="plinth" aria-hidden="true"></div>
     <div class="obj">
@@ -243,11 +260,11 @@ footer .r{text-align:right}
     </dl>
   </div>
 
-  <div class="lede">
+  <div class="caption">
+    <h1>Billionaire <em>Pet</em></h1>
+    <p class="yr">2026</p>
     <p class="sub">Feed him subsidies, lobby Congress for him and help him survive PR crises.</p>
-    <div class="r">
-      <a class="more" href="#record">Real events <svg viewBox="0 0 18 12" aria-hidden="true"><path d="M0 6H16M11 1L16 6L11 11" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
-    </div>
+    <a class="more" href="#record">Real events <svg viewBox="0 0 18 12" aria-hidden="true"><path d="M0 6H16M11 1L16 6L11 11" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
   </div>
 
 </div>
@@ -340,51 +357,68 @@ footer .r{text-align:right}
       <h2>Based on 248 Real Events</h2>
     </div>
     <p class="src-intro">Each of the billionaire’s 248 events is inspired by real news articles from the last 20 years. On the device, touching the screen shows a short account of it. The accounts cite reporting from, among others, The New York Times, The Washington Post, The Wall Street Journal, ProPublica, Bloomberg, Reuters, the Los Angeles Times, the Financial Times and CNBC, and research from the Institute on Taxation and Economic Policy, the Institute for Policy Studies and the Government Accountability Office.</p>
-    <article class="entry">
-      <p class="yr">2008</p>
-      <p class="meta"><span>TARP bank bailout</span></p>
-      <h3>Asking Congress for $700B. Too big to fail.</h3>
-      <div class="screens">
-        <div class="disc"><canvas width="480" height="480" data-req="3" data-k="req" role="img" aria-label="ASKING CONGRESS FOR $700B. TOO BIG TO FAIL"></canvas></div>
-        <div class="disc"><canvas width="480" height="480" data-req="3" data-k="info" role="img" aria-label="In October 2008 Congress passed the $700 billion TARP bailout. Citigroup and Bank of America got $45 billion each; a year later Goldman Sachs set aside $16 billion for pay and bonuses."></canvas></div>
-      </div>
-    </article>
-    <article class="entry">
-      <p class="yr">2017</p>
-      <p class="meta"><span>HQ2 incentive contest</span></p>
-      <h3>Asking cities to bid billions for his new HQ.</h3>
-      <div class="screens">
-        <div class="disc"><canvas width="480" height="480" data-req="7" data-k="req" role="img" aria-label="ASKING CITIES TO BID BILLIONS FOR HIS NEW HQ"></canvas></div>
-        <div class="disc"><canvas width="480" height="480" data-req="7" data-k="info" role="img" aria-label="In 2017 Amazon invited cities to bid for its second headquarters. More than 200 applied; New York offered about $3 billion in incentives and Virginia about $573 million."></canvas></div>
-      </div>
-    </article>
-    <article class="entry">
-      <p class="yr">2020</p>
-      <p class="meta"><span>Paycheck Protection Program</span></p>
-      <h3>Asking for a ‘small business’ PPP loan.</h3>
-      <div class="screens">
-        <div class="disc"><canvas width="480" height="480" data-req="8" data-k="req" role="img" aria-label="ASKING FOR A &#x27;SMALL BUSINESS&#x27; PPP LOAN"></canvas></div>
-        <div class="disc"><canvas width="480" height="480" data-req="8" data-k="info" role="img" aria-label="The 2020 Paycheck Protection Program was meant for small businesses, but Shake Shack ($10 million), Ruth&#x27;s Chris Steak House ($20 million) and the Los Angeles Lakers ($4.6 million) took loans too, until the public found out."></canvas></div>
-      </div>
-    </article>
-    <article class="entry">
-      <p class="yr">2023</p>
-      <p class="meta"><span>Silicon Valley Bank</span></p>
-      <h3>Asking the Fed to cover his uninsured deposits.</h3>
-      <div class="screens">
-        <div class="disc"><canvas width="480" height="480" data-req="13" data-k="req" role="img" aria-label="ASKING THE FED TO COVER HIS UNINSURED DEPOSITS"></canvas></div>
-        <div class="disc"><canvas width="480" height="480" data-req="13" data-k="info" role="img" aria-label="When Silicon Valley Bank failed in March 2023, regulators guaranteed every deposit, including Roku&#x27;s $487 million and Circle&#x27;s $3.3 billion, far above the $250,000 insurance limit."></canvas></div>
-      </div>
-    </article>
-    <article class="entry">
-      <p class="yr">2025</p>
-      <p class="meta"><span>Inauguration donations</span></p>
-      <h3>Asking $1M for a front-row inauguration seat.</h3>
-      <div class="screens">
-        <div class="disc"><canvas width="480" height="480" data-req="14" data-k="req" role="img" aria-label="ASKING $1M FOR A FRONT-ROW INAUGURATION SEAT"></canvas></div>
-        <div class="disc"><canvas width="480" height="480" data-req="14" data-k="info" role="img" aria-label="For Donald Trump&#x27;s 2025 inauguration Amazon, Meta and Google gave $1 million each, as did Apple&#x27;s Tim Cook and OpenAI&#x27;s Sam Altman. The fund raised a record $239 million."></canvas></div>
-      </div>
-    </article>
+<ul class="events">
+  <li class="ev">
+    <button type="button" class="flip" aria-pressed="false" aria-label="2008, TARP bank bailout. Show what happened">
+      <span class="inner">
+        <span class="disc face front"><canvas width="480" height="480" data-req="3" data-k="req" role="img" aria-label="ASKING CONGRESS FOR $700B. TOO BIG TO FAIL"></canvas></span>
+        <span class="disc face back"><canvas width="480" height="480" data-req="3" data-k="info" role="img" aria-label="In October 2008 Congress passed the $700 billion TARP bailout. Citigroup and Bank of America got $45 billion each; a year later Goldman Sachs set aside $16 billion for pay and bonuses."></canvas></span>
+      </span>
+    </button>
+    <span class="mono hint" aria-hidden="true"><span class="h">Hover to see what happened</span><span class="t">Tap to see what happened</span></span>
+    <p class="y">2008</p>
+    <p class="meta"><span>TARP bank bailout</span></p>
+    <h3>Asking Congress for $700B. Too big to fail.</h3>
+  </li>
+  <li class="ev">
+    <button type="button" class="flip" aria-pressed="false" aria-label="2017, HQ2 incentive contest. Show what happened">
+      <span class="inner">
+        <span class="disc face front"><canvas width="480" height="480" data-req="7" data-k="req" role="img" aria-label="ASKING CITIES TO BID BILLIONS FOR HIS NEW HQ"></canvas></span>
+        <span class="disc face back"><canvas width="480" height="480" data-req="7" data-k="info" role="img" aria-label="In 2017 Amazon invited cities to bid for its second headquarters. More than 200 applied; New York offered about $3 billion in incentives and Virginia about $573 million."></canvas></span>
+      </span>
+    </button>
+    <span class="mono hint" aria-hidden="true"><span class="h">Hover to see what happened</span><span class="t">Tap to see what happened</span></span>
+    <p class="y">2017</p>
+    <p class="meta"><span>HQ2 incentive contest</span></p>
+    <h3>Asking cities to bid billions for his new HQ.</h3>
+  </li>
+  <li class="ev">
+    <button type="button" class="flip" aria-pressed="false" aria-label="2020, Paycheck Protection Program. Show what happened">
+      <span class="inner">
+        <span class="disc face front"><canvas width="480" height="480" data-req="8" data-k="req" role="img" aria-label="ASKING FOR A &#x27;SMALL BUSINESS&#x27; PPP LOAN"></canvas></span>
+        <span class="disc face back"><canvas width="480" height="480" data-req="8" data-k="info" role="img" aria-label="The 2020 Paycheck Protection Program was meant for small businesses, but Shake Shack ($10 million), Ruth&#x27;s Chris Steak House ($20 million) and the Los Angeles Lakers ($4.6 million) took loans too, until the public found out."></canvas></span>
+      </span>
+    </button>
+    <span class="mono hint" aria-hidden="true"><span class="h">Hover to see what happened</span><span class="t">Tap to see what happened</span></span>
+    <p class="y">2020</p>
+    <p class="meta"><span>Paycheck Protection Program</span></p>
+    <h3>Asking for a ‘small business’ PPP loan.</h3>
+  </li>
+  <li class="ev">
+    <button type="button" class="flip" aria-pressed="false" aria-label="2023, Silicon Valley Bank. Show what happened">
+      <span class="inner">
+        <span class="disc face front"><canvas width="480" height="480" data-req="13" data-k="req" role="img" aria-label="ASKING THE FED TO COVER HIS UNINSURED DEPOSITS"></canvas></span>
+        <span class="disc face back"><canvas width="480" height="480" data-req="13" data-k="info" role="img" aria-label="When Silicon Valley Bank failed in March 2023, regulators guaranteed every deposit, including Roku&#x27;s $487 million and Circle&#x27;s $3.3 billion, far above the $250,000 insurance limit."></canvas></span>
+      </span>
+    </button>
+    <span class="mono hint" aria-hidden="true"><span class="h">Hover to see what happened</span><span class="t">Tap to see what happened</span></span>
+    <p class="y">2023</p>
+    <p class="meta"><span>Silicon Valley Bank</span></p>
+    <h3>Asking the Fed to cover his uninsured deposits.</h3>
+  </li>
+  <li class="ev">
+    <button type="button" class="flip" aria-pressed="false" aria-label="2025, Inauguration donations. Show what happened">
+      <span class="inner">
+        <span class="disc face front"><canvas width="480" height="480" data-req="14" data-k="req" role="img" aria-label="ASKING $1M FOR A FRONT-ROW INAUGURATION SEAT"></canvas></span>
+        <span class="disc face back"><canvas width="480" height="480" data-req="14" data-k="info" role="img" aria-label="For Donald Trump&#x27;s 2025 inauguration Amazon, Meta and Google gave $1 million each, as did Apple&#x27;s Tim Cook and OpenAI&#x27;s Sam Altman. The fund raised a record $239 million."></canvas></span>
+      </span>
+    </button>
+    <span class="mono hint" aria-hidden="true"><span class="h">Hover to see what happened</span><span class="t">Tap to see what happened</span></span>
+    <p class="y">2025</p>
+    <p class="meta"><span>Inauguration donations</span></p>
+    <h3>Asking $1M for a front-row inauguration seat.</h3>
+  </li>
+</ul>
   </section>
 
 </div>
@@ -1256,7 +1290,7 @@ const V = {
       drawPara(L2 && L2.length === L.length ? L2 : L, L2 && L2.length === L.length ? y0 : top, half, gap, col);
       break;
     }
-    centered(S1.INFO_CLOSE, 120, 216, 1, col);
+    // no "PRESS TO CLOSE": on the page the screen turns back by itself
   }
   document.querySelectorAll('canvas[data-req]').forEach(cv => {
     ctx = cv.getContext('2d'); const i = +cv.dataset.req;
@@ -1267,6 +1301,15 @@ const V = {
   });
 })();
 
+</script>
+<script>
+// Real events: tap or Enter flips a screen; on a pointer that hovers, leaving the card turns it back.
+document.querySelectorAll('.ev').forEach(ev => {
+  const b = ev.querySelector('.flip');
+  const set = on => { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', b.getAttribute('aria-label').replace(/Show (what happened|the request)$/, on ? 'Show the request' : 'Show what happened')); };
+  b.addEventListener('click', () => set(b.getAttribute('aria-pressed') !== 'true'));
+  if (matchMedia('(hover:hover)').matches) ev.addEventListener('mouseleave', () => set(false));
+});
 </script>
 <a class="home-link" href="/" aria-label="Back to the uditechparty home page"><span aria-hidden="true">&larr;</span> Back home</a>
 <style>.home-link{position:fixed;left:18px;bottom:18px;z-index:50;display:inline-flex;gap:.5em;align-items:center;padding:10px 15px;border:1px solid var(--rule,#cfcbc3);border-radius:999px;background:rgba(241,238,232,.92);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--ink,#1c1b19);text-decoration:none;font:12px/1 var(--mono,"IBM Plex Mono",monospace);letter-spacing:.06em;text-transform:uppercase;box-shadow:0 6px 18px -10px rgba(0,0,0,.35)}.home-link:hover{background:var(--ink,#1c1b19);color:#f1eee8;border-color:var(--ink,#1c1b19)}.home-link:focus-visible{outline:2px solid var(--ink,#1c1b19);outline-offset:3px}@media print{.home-link{display:none}}</style>
